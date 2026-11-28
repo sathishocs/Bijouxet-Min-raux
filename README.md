@@ -15,6 +15,17 @@ npm run dev          # site: http://localhost:5173 · API: http://localhost:4000
 Sans clé Stripe, le paiement par carte fonctionne en **mode démo** (la commande est marquée payée instantanément).
 Admin : http://localhost:5173/admin — jeton dans `server/.env` (`ADMIN_TOKEN`).
 
+## Déployer sur GitHub Codespaces (une seule commande)
+
+Dans un Codespace de ce dépôt :
+
+```bash
+bash scripts/deploy-codespaces.sh
+```
+
+Le script installe Node / PostgreSQL si besoin, construit le site, charge les données de démo, démarre le serveur et affiche l'URL publique + le jeton admin.
+`bash scripts/deploy-codespaces.sh stop` arrête le site, `... logs` affiche les journaux. Un Codespace s'arrête après inactivité : relancer la commande ci-dessus.
+
 ## Structure
 
 ```
