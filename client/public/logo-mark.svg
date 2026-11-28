@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 116" role="img" aria-label="BijouxetMinéraux">
+  <defs>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c3f4"/><stop offset="1" stop-color="#d278d5"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cf5cd2"/><stop offset="1" stop-color="#941196"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a21ea4"/><stop offset="1" stop-color="#5d0a5f"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d466"/><stop offset="1" stop-color="#c09900"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#e9a8eb" stop-opacity=".45"/><stop offset="1" stop-color="#e9a8eb" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="60" cy="68" r="52" fill="url(#glow)"/>
+  <ellipse cx="60" cy="110" rx="46" ry="3.4" fill="#5d0a5f" opacity=".16"/>
+  <g transform="translate(26 108) rotate(-36)">
+    <path d="M-7.5 0V-24L0 -35.25V0Z" fill="url(#m)"/>
+    <path d="M0 0V-35.25L7.5 -24V0Z" fill="url(#d)"/>
+    <path d="M-7.5 -24L0 -35.25L0 -18.9Z" fill="#ffffff55"/>
+    <path d="M7.5 -24L0 -35.25L0 -18.9Z" fill="#00000022"/>
+    <path d="M-7.5 0V-24" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+  <g transform="translate(94 108) rotate(36)">
+    <path d="M-7.5 0V-24L0 -35.25V0Z" fill="url(#m)"/>
+    <path d="M0 0V-35.25L7.5 -24V0Z" fill="url(#d)"/>
+    <path d="M-7.5 -24L0 -35.25L0 -18.9Z" fill="#ffffff55"/>
+    <path d="M7.5 -24L0 -35.25L0 -18.9Z" fill="#00000022"/>
+    <path d="M-7.5 0V-24" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+  <g transform="translate(41 108) rotate(-18)">
+    <path d="M-12 0V-44L0 -62V0Z" fill="url(#l)"/>
+    <path d="M0 0V-62L12 -44V0Z" fill="url(#m)"/>
+    <path d="M-12 -44L0 -62L0 -35.84Z" fill="#ffffff66"/>
+    <path d="M12 -44L0 -62L0 -35.84Z" fill="#00000020"/>
+    <path d="M-12 0V-44" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+  <g transform="translate(79 108) rotate(18)">
+    <path d="M-12 0V-44L0 -62V0Z" fill="url(#l)"/>
+    <path d="M0 0V-62L12 -44V0Z" fill="url(#m)"/>
+    <path d="M-12 -44L0 -62L0 -35.84Z" fill="#ffffff66"/>
+    <path d="M12 -44L0 -62L0 -35.84Z" fill="#00000020"/>
+    <path d="M-12 0V-44" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+  <g transform="translate(60 108) rotate(0)">
+    <path d="M-16 0V-64L0 -88V0Z" fill="url(#l)"/>
+    <path d="M0 0V-88L16 -64V0Z" fill="url(#m)"/>
+    <path d="M-16 -64L0 -88L0 -53.12Z" fill="#ffffff77"/>
+    <path d="M16 -64L0 -88L0 -53.12Z" fill="#0000001c"/>
+    <path d="M-16 0V-64" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+  <path d="M60 0.5 62.2 6.3 68 8.5 62.2 10.7 60 16.5 57.8 10.7 52 8.5 57.8 6.3Z" fill="url(#g)"/>
+  <circle cx="60" cy="8.5" r="1.5" fill="#fff" opacity=".9"/>
+</svg>

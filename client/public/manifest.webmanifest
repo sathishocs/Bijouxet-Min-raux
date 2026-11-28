@@ -1,0 +1,11 @@
+{
+  "name": "BijouxetMinéraux",
+  "short_name": "BijouxetMinéraux",
+  "description": "Le bien-être par les minéraux — bijoux en pierres naturelles et lithothérapie, Lyon",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfbfb",
+  "theme_color": "#941196",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

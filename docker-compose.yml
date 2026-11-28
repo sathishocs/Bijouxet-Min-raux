@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: bijoux-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bijoux
+      POSTGRES_PASSWORD: bijoux_dev_pw
+      POSTGRES_DB: bijoux
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - bijoux_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bijoux"]
+      interval: 5s
+      retries: 10
+volumes:
+  bijoux_pgdata:
