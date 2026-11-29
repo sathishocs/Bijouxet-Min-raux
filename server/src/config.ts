@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const config = {
   port: Number(process.env.PORT ?? 4000),
@@ -7,7 +9,10 @@ export const config = {
   siteUrl: (process.env.SITE_URL ?? 'http://localhost:5173').replace(/\/$/, ''),
   stripeSecretKey: process.env.STRIPE_SECRET_KEY ?? '',
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET ?? '',
-  adminToken: process.env.ADMIN_TOKEN ?? '',
+  /** First admin account, created at startup if it does not exist yet (password is only used at creation). */
+  adminEmail: (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase(),
+  adminPassword: process.env.ADMIN_PASSWORD ?? '',
+  uploadDir: process.env.UPLOAD_DIR ?? join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'uploads'),
   isProd: process.env.NODE_ENV === 'production',
 };
 

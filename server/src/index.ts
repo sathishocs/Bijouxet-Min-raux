@@ -11,7 +11,8 @@ import { config } from './config.js';
 import { catalog } from './routes/catalog.js';
 import { checkout, stripeWebhook, sweepStaleOrders, stripe } from './routes/checkout.js';
 import { misc } from './routes/misc.js';
-import { admin } from './routes/admin.js';
+import { admin } from './routes/admin/index.js';
+import { ensureBootstrapAdmin } from './routes/admin/session.js';
 import { account } from './routes/account.js';
 import { seo } from './routes/seo.js';
 import { legacyRedirects } from './redirects.js';
@@ -62,6 +63,8 @@ app.use(legacyRedirects);
 
 // Serve the built React app in production
 const here = dirname(fileURLToPath(import.meta.url));
+// Images uploaded from the back-office
+app.use('/uploads', express.static(config.uploadDir, { maxAge: '30d', immutable: true, index: false, fallthrough: false }));
 const clientDist = join(here, '..', '..', 'client', 'dist');
 if (existsSync(clientDist)) {
   app.use(express.static(clientDist, { maxAge: '1h', index: false }));
@@ -74,6 +77,7 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ error: 'Une erreur est survenue. Veuillez réessayer.' });
 });
 
+await ensureBootstrapAdmin();
 app.listen(config.port, () => {
   console.log(`API on http://localhost:${config.port}  (payments: ${stripe ? 'Stripe' : 'DEMO mode'})`);
 });

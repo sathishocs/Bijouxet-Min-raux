@@ -13,7 +13,7 @@ npm run dev          # site: http://localhost:5173 · API: http://localhost:4000
 ```
 
 Sans clé Stripe, le paiement par carte fonctionne en **mode démo** (la commande est marquée payée instantanément).
-Admin : http://localhost:5173/admin — jeton dans `server/.env` (`ADMIN_TOKEN`).
+Admin : http://localhost:5173/admin — compte créé au démarrage depuis `ADMIN_EMAIL` / `ADMIN_PASSWORD` (`server/.env`).
 
 ## Déployer sur GitHub Codespaces (une seule commande)
 
@@ -49,7 +49,7 @@ Le stock est **réservé à la création de la commande** (important pour les pi
 ```bash
 npm run build && NODE_ENV=production npm start   # Express sert l'API + le site (client/dist)
 ```
-Variables : `DATABASE_URL`, `SITE_URL` (https://www.bijouxetmineraux.com), `STRIPE_*`, `ADMIN_TOKEN` (long et aléatoire).
+Variables : `DATABASE_URL`, `SITE_URL` (https://www.bijouxetmineraux.com), `STRIPE_*`, `ADMIN_EMAIL` + `ADMIN_PASSWORD` (premier compte admin), `UPLOAD_DIR` (photos envoyées depuis l'admin — à placer sur un volume).
 Mettre derrière HTTPS (Caddy / Nginx / plateforme PaaS). Les anciennes URLs sont redirigées en 301 (`server/src/redirects.ts`).
 
 ## Fonctionnalités de la boutique
@@ -58,13 +58,14 @@ Mettre derrière HTTPS (Caddy / Nginx / plateforme PaaS). Les anciennes URLs son
 - **Codes promo** (table `coupons`) : livraison offerte / pourcentage / montant, minimum d'achat, dates, nombre d'utilisations. Code de démo : `LIVOFFERT` (livraison offerte dès 10 €, jusqu'au 30/11/2026)
 - **Bandeaux promotionnels** (table `promotions`) : affichage automatique entre `starts_at` et `ends_at`, compte à rebours, code copiable
 - **Comptes clients** : inscription / connexion (scrypt + cookie de session httpOnly), historique des commandes, pré-remplissage du paiement. Commande sans compte toujours possible
-- Redirections 301 depuis l'ancien site, admin (`/admin`) pour commandes, prix et stock
+- Redirections 301 depuis l'ancien site
+- **Back-office** (`/admin`, connexion e-mail + mot de passe) : tableau de bord (CA, graphique 30 j, stock faible, meilleures ventes), produits (création / modification / suppression, plusieurs photos, stock et prix en ligne, actions groupées), catégories (ordre, image), commandes (filtres, détail, statuts, export CSV), codes promo, bandeaux promo, comptes clients, newsletter (export CSV), messages, équipe & mot de passe
 
 ## À faire avant la mise en ligne (voir aussi le récapitulatif)
 
 - Remplacer les produits de démo par le vrai catalogue + photos (import CSV ou saisie admin).
 - Valider avec le client : tarifs de livraison (`server/src/config.ts`), textes légaux (`client/src/pages/Legal.tsx`), médiateur de la consommation, réseaux sociaux (`client/src/lib/site.ts`).
-- Interface admin pour coupons / promotions (aujourd'hui : SQL ou seed) et « mot de passe oublié » (nécessite l'envoi d'e-mails).
+- « Mot de passe oublié » côté client (nécessite l'envoi d'e-mails).
 - Réseaux sociaux : renseigner `facebook` / `instagram` dans `client/src/lib/site.ts` (les liens de l'ancien site pointaient vers la racine de facebook.com / instagram.com).
 - Vérifier le paiement en 4X (PayPal Pay Later / Klarna / Alma) dans le tableau de bord Stripe avant d'afficher la mention.
 - E-mails transactionnels (confirmation de commande) : brancher Resend/SMTP.

@@ -1,0 +1,52 @@
+# Production stack for a shared Docker host (used by scripts/deploy-ec2.sh).
+# The app joins the external `app_default` network so the host's existing Caddy can reverse-proxy to it.
+# Required in .env: BIJOUX_DB_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD (first admin account), SITE_URL
+# (optional: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET).
+name: bijoux
+
+services:
+  bijoux-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bijoux
+      POSTGRES_PASSWORD: ${BIJOUX_DB_PASSWORD:?Set BIJOUX_DB_PASSWORD in .env}
+      POSTGRES_DB: bijoux
+    volumes:
+      - bijoux_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bijoux"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  bijoux-app:
+    image: bijoux-app:latest
+    restart: unless-stopped
+    depends_on:
+      bijoux-db:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      DATABASE_URL: postgres://bijoux:${BIJOUX_DB_PASSWORD}@bijoux-db:5432/bijoux
+      SITE_URL: ${SITE_URL:?Set SITE_URL in .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      UPLOAD_DIR: /app/uploads
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    volumes:
+      - bijoux_uploads:/app/uploads
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    name: app_default
+    external: true
+
+volumes:
+  bijoux_pgdata:
+  bijoux_uploads:

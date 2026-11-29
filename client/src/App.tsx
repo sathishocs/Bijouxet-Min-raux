@@ -18,7 +18,7 @@ import Shop from './pages/Shop'
 import StoreDetail from './pages/StoreDetail'
 import Stores from './pages/Stores'
 
-const Admin = lazy(() => import('./pages/Admin'))
+const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 export default function App() {
   return (
@@ -27,6 +27,7 @@ export default function App() {
         <AuthProvider>
         <CartProvider>
           <Routes>
+            <Route path="admin/*" element={<Suspense fallback={null}><AdminApp /></Suspense>} />
             <Route element={<Layout />}>
               <Route index element={<Home />} />
               <Route path="boutique" element={<Shop />} />
@@ -43,7 +44,6 @@ export default function App() {
               <Route path="paiement" element={<Legal kind="paiement" />} />
               <Route path="cgv" element={<Legal kind="cgv" />} />
               <Route path="confidentialite" element={<Legal kind="confidentialite" />} />
-              <Route path="admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
               <Route path="accueil" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />
             </Route>

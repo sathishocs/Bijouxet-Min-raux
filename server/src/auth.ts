@@ -22,7 +22,7 @@ export async function verifyPassword(password: string, stored: string): Promise<
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
-const sha = (s: string) => createHash('sha256').update(s).digest('hex');
+export const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 
 export interface SessionUser {
   id: number;
@@ -32,15 +32,16 @@ export interface SessionUser {
   phone: string;
 }
 
-function readCookie(req: Request): string | null {
+export function readNamedCookie(req: Request, name: string): string | null {
   const raw = req.headers.cookie;
   if (!raw) return null;
   for (const part of raw.split(';')) {
     const [k, ...v] = part.trim().split('=');
-    if (k === COOKIE) return decodeURIComponent(v.join('='));
+    if (k === name) return decodeURIComponent(v.join('='));
   }
   return null;
 }
+const readCookie = (req: Request) => readNamedCookie(req, COOKIE);
 
 export async function createSession(res: Response, userId: number) {
   const token = randomBytes(32).toString('base64url');

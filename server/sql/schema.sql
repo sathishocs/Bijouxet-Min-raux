@@ -157,3 +157,20 @@ alter table orders add column if not exists coupon_code text;
 alter table orders add column if not exists discount_cents int not null default 0;
 alter table orders add column if not exists user_id int references users(id) on delete set null;
 create index if not exists orders_user_idx on orders(user_id);
+
+-- ---------- back-office accounts ----------
+create table if not exists admins (
+  id serial primary key,
+  email text not null unique,
+  name text not null default '',
+  password_hash text not null,
+  created_at timestamptz not null default now(),
+  last_login_at timestamptz
+);
+create table if not exists admin_sessions (
+  token_hash text primary key,
+  admin_id int not null references admins(id) on delete cascade,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists admin_sessions_admin_idx on admin_sessions(admin_id);
